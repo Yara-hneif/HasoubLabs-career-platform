@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+# ──────────────────────────────────────────────────────────────────────────────
+# Pre-commit hook — HasoubLabs Career Platform
+#
+# HARD CONTRACT: any failing step below exits non-zero and ABORTS the commit.
+# `set -e` guarantees the hook stops at the first failure with that exit code.
+#
+# Order:
+#   1. lint-staged  -> syntax check, ESLint (--max-warnings=0), Prettier format
+#                      + re-stage, and `tsc --noEmit` type check on STAGED files.
+#   2. i18n parity  -> every locale file must match en.json key-for-key.
+#   3. docs check   -> README TOC integrity (blocking) + stale-docs reminder.
+# ──────────────────────────────────────────────────────────────────────────────
+set -e
+
+echo "▶ pre-commit: running lint-staged (lint + type-check + format on staged files)…"
+npx lint-staged
+
+echo "▶ pre-commit: verifying i18n locale key parity…"
+node scripts/check-i18n-parity.mjs
+
+echo "▶ pre-commit: verifying documentation / README TOC…"
+node scripts/check-docs.mjs
+
+echo "✓ pre-commit: all checks passed."

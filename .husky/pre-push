@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+# ──────────────────────────────────────────────────────────────────────────────
+# Pre-push hook — HasoubLabs Career Platform
+#
+# Last line of defence before code leaves the machine. Runs the FULL-project
+# type check and lint (pre-commit only sees staged files). Any failure aborts
+# the push with a non-zero exit code.
+# ──────────────────────────────────────────────────────────────────────────────
+set -e
+
+echo "▶ pre-push: full-project type check (tsc --noEmit)…"
+npm run type-check
+
+echo "▶ pre-push: full-project lint…"
+npm run lint
+
+echo "✓ pre-push: all checks passed."

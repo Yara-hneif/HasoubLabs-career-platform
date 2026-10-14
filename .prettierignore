@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+.next
+coverage
+pnpm-lock.yaml
+package-lock.yaml
+package-lock.json
+.husky/_

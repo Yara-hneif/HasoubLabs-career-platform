@@ -1,0 +1,16 @@
+{
+  "common": {
+    "appName": "HasoubLabs Career Platform",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "cv": {
+    "upload": "Upload your CV",
+    "analyzing": "Analyzing your CV…",
+    "parseFailed": "We couldn't read that file. Try a PDF or DOCX."
+  },
+  "matching": {
+    "title": "Your job matches",
+    "explain": "Why this matches you"
+  }
+}
